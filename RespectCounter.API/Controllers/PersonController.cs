@@ -7,7 +7,6 @@ using RespectCounter.API.Requests;
 using RespectCounter.Application.Person.Commands;
 using RespectCounter.Application.Person.Queries;
 using RespectCounter.Domain.Enums;
-using RespectCounter.Domain.Model;
 
 namespace RespectCounter.API.Controllers;
 
@@ -27,7 +26,7 @@ public class PersonController: ControllerBase
     #region Queries
     [HttpGet("/api/persons")]
     public async Task<IActionResult> GetVerifiedPersons(
-        [FromBody] IEnumerable<string> tags,
+        [FromQuery] IEnumerable<string> tags,
         [FromQuery] string search = "",
         [FromQuery] string order = "",
         [FromQuery] int page = 1,

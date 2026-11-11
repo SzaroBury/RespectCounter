@@ -8,7 +8,7 @@ using RespectCounter.Application.Shared;
 namespace RespectCounter.Application.Activity.Queries;
 
 public record GetActivitiesQuery(
-    string Search, 
+    string? Search, 
     string? PersonId,
     string? Type,
     IEnumerable<string>? Tags, 
@@ -55,7 +55,7 @@ public class GetActivitiesQueryHandler : IRequestHandler<GetActivitiesQuery, Pag
             sortBy, 
             statusFilter, 
             request.Type?.ToActivityTypeEnum(),
-            request.Search.Trim().ToLower(),
+            request.Search?.Trim().ToLower(),
             request.Tags?.Select(t => t.Trim().ToLower()),
             request.PersonId.ToNullableGuid(),
             request.UserId.ToNullableGuid(),

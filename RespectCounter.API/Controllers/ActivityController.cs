@@ -54,13 +54,36 @@ public class ActivityController: ControllerBase
 
     [HttpGet("/api/activities")]
     public async Task<IActionResult> GetVerifiedActivities(
+        [FromQuery] string order = "",
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        _logger.LogInformation($"{DateTime.Now}: GetVerifiedActivities(order = '{order}', page = '{page}', pageSize = '{pageSize}')");
+        var query = new GetActivitiesQuery(
+            null,
+            null,
+            null,
+            null,
+            [ActivityStatus.Verified],
+            order,
+            page,
+            pageSize,
+            null,
+            User.TryGetCurrentUserId());
+        var result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    [HttpPost("/api/activities/search")]
+    public async Task<IActionResult> SearchVerifiedActivities(
         [FromBody] List<string> tags,
         [FromQuery] string search = "",
         [FromQuery] string order = "",
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
-        _logger.LogInformation($"{DateTime.Now}: GetVerifiedActivities(search = '{search}', order = '{order}', tags = '{tags}')");
+        _logger.LogInformation($"{DateTime.Now}: SearchVerifiedActivities(search = '{search}', order = '{order}', tags = '{tags}')");
         var query = new GetActivitiesQuery(
             search,
             null,
