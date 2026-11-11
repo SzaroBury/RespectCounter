@@ -33,7 +33,7 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
     options.Secure = CookieSecurePolicy.Always;
 });
 
-builder.Services.AddControllers(); // .AddJsonOptions(o => o.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles); //to prevent reference cycle error
+builder.Services.AddControllers();
 
 if (builder.Configuration["DB"] == "InMemory")
 {
@@ -71,7 +71,8 @@ builder.Services.AddScoped<IIdentityService, IdentityService>();
 builder.Services.AddScoped<IImageService, LocalImageService>(provider =>
 {
     var env = provider.GetRequiredService<IWebHostEnvironment>();
-    return new LocalImageService(env.WebRootPath);
+    var logger = provider.GetRequiredService<ILogger<LocalImageService>>();
+    return new LocalImageService(env.WebRootPath, logger);
 });
 builder.Services.AddMediatR(cfg =>
 {

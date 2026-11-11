@@ -43,6 +43,7 @@ public class DatabaseInitializer : IDatabaseInitializer
 
         _logger.LogInformation("Starting image seeding...");
         await SeedPersonImagesAsync(); 
+        await _context.SaveChangesAsync();
         _logger.LogInformation("Database initialization complete.");
     }
     
@@ -54,6 +55,7 @@ public class DatabaseInitializer : IDatabaseInitializer
             var filePath = Path.Combine("persons", entry.Value) ;
             
             var person = await _context.Persons.SingleOrDefaultAsync(p => p.LastName == lastName);
+            _logger.LogInformation("Seeding image for {PersonId}", person?.Id);
 
             if (person != null && string.IsNullOrEmpty(person.AvatarUrl))
             {
