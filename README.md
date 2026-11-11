@@ -120,6 +120,7 @@ Follow these steps to set up the project locally:
 
 ## To-Do List
 Backend:
+- Fix Iqueryable, sorting and pagination in app layer. to move to infra. implement strategy pattern
 - FluentValidations with Pipeline Behaviour
 - Add support for user avatars and images for public figures and activities
 - Unit Tests
@@ -132,6 +133,8 @@ Backend:
 - Implement a system that will give users an ability to propose changes in descriptions of persons and activities.
 - Introduce ZLinq
 - Add custom exceptions
+- Remove UOW and Generic repos, because of too many additional abstractions that do not add any value
+- Upgrade to .NET 10
 
 Frontend:
 - Add error popups
