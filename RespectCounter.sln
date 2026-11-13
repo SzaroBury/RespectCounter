@@ -3,13 +3,19 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.6.33815.320
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "API", "RespectCounter.API\RespectCounter.API.csproj", "{1C061E7C-3FCE-4069-B094-45BBC5278590}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RespectCounter.API", "RespectCounter.API\RespectCounter.API.csproj", "{1C061E7C-3FCE-4069-B094-45BBC5278590}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "RespectCounter.Application\RespectCounter.Application.csproj", "{F5613EA1-78A9-4BEA-AC66-514560E2832C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RespectCounter.Application", "RespectCounter.Application\RespectCounter.Application.csproj", "{F5613EA1-78A9-4BEA-AC66-514560E2832C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Domain", "RespectCounter.Domain\RespectCounter.Domain.csproj", "{820D50EB-47B2-4E65-B4C7-F31E2B539C91}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RespectCounter.Domain", "RespectCounter.Domain\RespectCounter.Domain.csproj", "{820D50EB-47B2-4E65-B4C7-F31E2B539C91}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "RespectCounter.Infrastructure\RespectCounter.Infrastructure.csproj", "{5B118E76-7DB8-4E7D-8F48-C5E29A27C83C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RespectCounter.Infrastructure", "RespectCounter.Infrastructure\RespectCounter.Infrastructure.csproj", "{5B118E76-7DB8-4E7D-8F48-C5E29A27C83C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{6C0A9C32-EA1B-4BF4-A7A3-2194747D352E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RespectCounter.Application.UnitTests", "tests\RespectCounter.Application.UnitTests\RespectCounter.Application.UnitTests.csproj", "{F990B6E4-BA6C-4648-B30F-A128368BAC03}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RespectCounter.IntegrationTests", "tests\RespectCounter.IntegrationTests\RespectCounter.IntegrationTests.csproj", "{08DBDBD6-0837-41EC-BE5B-B9FACD09660B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,12 +23,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{730A126C-3F7A-4782-B5BF-21F2E285240B}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{1C061E7C-3FCE-4069-B094-45BBC5278590}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1C061E7C-3FCE-4069-B094-45BBC5278590}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C061E7C-3FCE-4069-B094-45BBC5278590}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -39,9 +39,21 @@ Global
 		{5B118E76-7DB8-4E7D-8F48-C5E29A27C83C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5B118E76-7DB8-4E7D-8F48-C5E29A27C83C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5B118E76-7DB8-4E7D-8F48-C5E29A27C83C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F990B6E4-BA6C-4648-B30F-A128368BAC03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F990B6E4-BA6C-4648-B30F-A128368BAC03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F990B6E4-BA6C-4648-B30F-A128368BAC03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F990B6E4-BA6C-4648-B30F-A128368BAC03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08DBDBD6-0837-41EC-BE5B-B9FACD09660B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08DBDBD6-0837-41EC-BE5B-B9FACD09660B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08DBDBD6-0837-41EC-BE5B-B9FACD09660B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08DBDBD6-0837-41EC-BE5B-B9FACD09660B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F990B6E4-BA6C-4648-B30F-A128368BAC03} = {6C0A9C32-EA1B-4BF4-A7A3-2194747D352E}
+		{08DBDBD6-0837-41EC-BE5B-B9FACD09660B} = {6C0A9C32-EA1B-4BF4-A7A3-2194747D352E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5A0B350E-5339-46B7-BA9B-7DA708CDB2B9}

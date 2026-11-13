@@ -149,3 +149,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { } // added to make the class accessible in the integration tests project
