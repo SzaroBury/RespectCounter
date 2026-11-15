@@ -20,11 +20,11 @@
 ---
 
 ## **Technology Stack**
-- .NET 8
+- .NET 10
 - ASP.NET Core Web API
 - ASP.NET Core Identity
 - Entity Framework Core
-- MediatR 12.4.1
+- MediatR 15.0.0
 - MS SQL Server
 - React 18.2.0
 - React-Bootstrap 2.8.0
@@ -78,7 +78,7 @@ The project includes a `docker-compose.yml` file for easy multi-container setup 
 Follow these steps to set up the project locally:
 1. **Requirements**
     Ensure you have the following installed:
-    - [**.NET 8 SDK**](https://dotnet.microsoft.com/download/dotnet/8.0)  
+    - [**.NET 10 SDK**](https://dotnet.microsoft.com/download/dotnet/8.0)  
     - [**Node.js (v23.0.0)**](https://nodejs.org/)
 
 2. **Clone the repository:**
@@ -128,7 +128,6 @@ Backend:
 - Make sure that SOLID principles are used
 - Add an endpoint for requesting comment replies
 - Implement data hiding functionality
-- Implement pagination
 - Introduce a reporting system for activities and comments
 - Implement a system that will give users an ability to propose changes in descriptions of persons and activities.
 - Introduce ZLinq
