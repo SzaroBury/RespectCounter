@@ -17,7 +17,7 @@ namespace RespectCounter.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.12")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -48,18 +48,6 @@ namespace RespectCounter.Infrastructure.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("3adfddfc-bd7d-446e-aca3-a43a0cae24c1"),
-                            Name = "Admin"
-                        },
-                        new
-                        {
-                            Id = new Guid("d14c502f-7c52-4410-a0e4-fef990b4a89c"),
-                            Name = "User"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -144,18 +132,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = new Guid("21494119-18bc-48c6-8a22-a90f621ef5a7"),
-                            RoleId = new Guid("3adfddfc-bd7d-446e-aca3-a43a0cae24c1")
-                        },
-                        new
-                        {
-                            UserId = new Guid("6b6a026f-3dc7-440b-8678-5e256e0d2dbd"),
-                            RoleId = new Guid("d14c502f-7c52-4410-a0e4-fef990b4a89c")
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -239,42 +215,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("Activities");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4470),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test description",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4470),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Location = "",
-                            OccurredAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            Source = "Dude, just trust me",
-                            Status = "NotVerified",
-                            Type = "Quote",
-                            Value = "Milik jest słaby"
-                        },
-                        new
-                        {
-                            Id = new Guid("6c1311d9-5344-4a3b-92c1-5c0523b7b9f6"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4536),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Można utknąć w eeeee korku",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4536),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Location = "Monaco, MC",
-                            OccurredAt = new DateTime(2010, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PersonId = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            Source = "https://www.youtube.com/watch?v=qbYMoKxif6I",
-                            Status = "Verified",
-                            Type = "Action",
-                            Value = "Monaco GP 2010: Robeeeeeeeert Kubica P2 in Quali"
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.ActivityTag", b =>
@@ -306,44 +246,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("TagId");
 
                     b.ToTable("ActivityTags");
-
-                    b.HasData(
-                        new
-                        {
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9"),
-                            TagId = new Guid("10c3b5b7-1af1-4fd3-8a44-93ba48cd24dd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9"),
-                            TagId = new Guid("adf3c020-0b85-4ee7-85ae-1b77628fab33"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            ActivityId = new Guid("6c1311d9-5344-4a3b-92c1-5c0523b7b9f6"),
-                            TagId = new Guid("10c3b5b7-1af1-4fd3-8a44-93ba48cd24dd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            ActivityId = new Guid("6c1311d9-5344-4a3b-92c1-5c0523b7b9f6"),
-                            TagId = new Guid("0944b29b-2f65-4f92-a0ba-2a7eb0d94496"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.BaseReaction", b =>
@@ -437,218 +339,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("Comment");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("3aa68d08-759d-41a0-8687-4ffc3c14149f"),
-                            AllChildrenCount = 2,
-                            Content = "Najlepszy zawodnik!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4639),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 2,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4639),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("35ca2191-feb8-4087-92b7-1688a749cefb"),
-                            AllChildrenCount = 0,
-                            Content = "No nie wiem. Milik lepszy!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4675),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4675),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("3aa68d08-759d-41a0-8687-4ffc3c14149f"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("907630ed-ed09-4333-b7e7-3be7d30148d2"),
-                            AllChildrenCount = 0,
-                            Content = "Jest całkiem dobry faktycznie",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4682),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4682),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("3aa68d08-759d-41a0-8687-4ffc3c14149f"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("5c257f17-8e77-4e1a-a345-f3591ba8b6a3"),
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9"),
-                            AllChildrenCount = 2,
-                            Content = "Fajność!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4688),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 2,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4688),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("fdb67591-de88-49cd-87d6-149b0ccc5e31"),
-                            AllChildrenCount = 0,
-                            Content = "Zgadza się!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4694),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4694),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("5c257f17-8e77-4e1a-a345-f3591ba8b6a3"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("75b00903-4120-458a-878a-4d6dd8b4f8a7"),
-                            AllChildrenCount = 0,
-                            Content = "Też się zgadzam. Fajność!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4970),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4970),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("5c257f17-8e77-4e1a-a345-f3591ba8b6a3"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("474335f9-0f73-4cac-b559-8350cb20208b"),
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9"),
-                            AllChildrenCount = 1,
-                            Content = "Niefajność",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4976),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 1,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4976),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("f4bc5130-7055-41d0-81df-a0056f3c5bd2"),
-                            AllChildrenCount = 0,
-                            Content = "Nie zgadzam się. Fajność.",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4983),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4983),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("474335f9-0f73-4cac-b559-8350cb20208b"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("7cc8c1f8-93f9-407e-b541-9c987508e642"),
-                            ActivityId = new Guid("6c1311d9-5344-4a3b-92c1-5c0523b7b9f6"),
-                            AllChildrenCount = 0,
-                            Content = "Lepsza weeeeeersja: https://www.youtube.com/watch?v=vmLonweq6wA",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4993),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4993),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("220e772b-0423-43f0-8431-349015c0df96"),
-                            AllChildrenCount = 3,
-                            Content = "Bardzo memiczna osoba",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4999),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 2,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4999),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            PersonId = new Guid("4672782c-b355-48d5-8a83-44bb34de4289"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("af813f58-b45e-410f-8baf-8354d5992ef4"),
-                            AllChildrenCount = 0,
-                            Content = "Hańba!",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5012),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5012),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("220e772b-0423-43f0-8431-349015c0df96"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("a957ab8d-4f17-4f24-9422-ca08bb681a71"),
-                            AllChildrenCount = 0,
-                            Content = "Chyba ty",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5017),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5017),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("220e772b-0423-43f0-8431-349015c0df96"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("a3d42636-ba2c-439d-8c7b-2a9695ebd7f7"),
-                            AllChildrenCount = 0,
-                            Content = "Nie, bo ty",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5024),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5024),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ParentId = new Guid("a957ab8d-4f17-4f24-9422-ca08bb681a71"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("f3447c19-5aa4-4853-81c5-5ffaecbcd282"),
-                            AllChildrenCount = 0,
-                            Content = "Ja tam mu nei ufam",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5030),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5030),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            PersonId = new Guid("4672782c-b355-48d5-8a83-44bb34de4289"),
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("8f3a836b-3d91-4bcc-a970-72173746b133"),
-                            AllChildrenCount = 0,
-                            Content = "Nie lubiem go, bo Andrzej to dziwne imię",
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5043),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            DirectChildrenCount = 0,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5043),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            PersonId = new Guid("4672782c-b355-48d5-8a83-44bb34de4289"),
-                            Status = 0
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.Person", b =>
@@ -715,80 +405,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("LastUpdatedById");
 
                     b.ToTable("Persons");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            Birthday = new DateOnly(1988, 8, 21),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4243),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            DeathDate = new DateOnly(1, 1, 1),
-                            Deleted = false,
-                            Description = "Test desc",
-                            FirstName = "Robert",
-                            LastName = "Lewandowski",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4243),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Nationality = "Polish",
-                            NickName = "Lewy",
-                            Profession = "Footballer",
-                            Status = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            Birthday = new DateOnly(1984, 12, 7),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4337),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            DeathDate = new DateOnly(1, 1, 1),
-                            Deleted = false,
-                            Description = "Test desc",
-                            FirstName = "Robert",
-                            LastName = "Kubica",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4337),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Nationality = "Polish",
-                            NickName = "",
-                            Profession = "Racer",
-                            Status = 0
-                        },
-                        new
-                        {
-                            Id = new Guid("4672782c-b355-48d5-8a83-44bb34de4289"),
-                            Birthday = new DateOnly(1972, 5, 16),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4345),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            DeathDate = new DateOnly(1, 1, 1),
-                            Deleted = false,
-                            Description = "Test desc",
-                            FirstName = "Andrzej",
-                            LastName = "Duda",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4345),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Nationality = "Polish",
-                            NickName = "",
-                            Profession = "Politician",
-                            Status = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("6091e4cf-d655-4da3-9211-0fac7d23a7c4"),
-                            Birthday = new DateOnly(1957, 4, 22),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4354),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            DeathDate = new DateOnly(1, 1, 1),
-                            Deleted = false,
-                            Description = "Test desc",
-                            FirstName = "Donald",
-                            LastName = "Tusk",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(4354),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Nationality = "Polish",
-                            NickName = "",
-                            Profession = "Politician",
-                            Status = 1
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.PersonTag", b =>
@@ -820,98 +436,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("TagId");
 
                     b.ToTable("PersonTag");
-
-                    b.HasData(
-                        new
-                        {
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            TagId = new Guid("10c3b5b7-1af1-4fd3-8a44-93ba48cd24dd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            TagId = new Guid("10c3b5b7-1af1-4fd3-8a44-93ba48cd24dd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            TagId = new Guid("adf3c020-0b85-4ee7-85ae-1b77628fab33"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf"),
-                            TagId = new Guid("4b6be044-c2ae-4daa-8a05-d75de01ab77e"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            TagId = new Guid("0944b29b-2f65-4f92-a0ba-2a7eb0d94496"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            TagId = new Guid("7d7566a3-f8db-4d65-8e71-b6b583e88ef5"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("893dfb99-d790-447a-b5f9-4970dd53662b"),
-                            TagId = new Guid("593300cf-b4f8-4b2c-a890-46ba7b40d6ce"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("6091e4cf-d655-4da3-9211-0fac7d23a7c4"),
-                            TagId = new Guid("593300cf-b4f8-4b2c-a890-46ba7b40d6ce"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("4672782c-b355-48d5-8a83-44bb34de4289"),
-                            TagId = new Guid("c597db65-4a3a-4aaa-ad8d-454b62685cd1"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        },
-                        new
-                        {
-                            PersonId = new Guid("6091e4cf-d655-4da3-9211-0fac7d23a7c4"),
-                            TagId = new Guid("81d7d80b-1a0f-4e46-9bf5-0e6a8d9f3e8a"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8072),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001")
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.Tag", b =>
@@ -954,96 +478,6 @@ namespace RespectCounter.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("10c3b5b7-1af1-4fd3-8a44-93ba48cd24dd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5171),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5171),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "Sport"
-                        },
-                        new
-                        {
-                            Id = new Guid("adf3c020-0b85-4ee7-85ae-1b77628fab33"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5195),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5195),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "Football"
-                        },
-                        new
-                        {
-                            Id = new Guid("4b6be044-c2ae-4daa-8a05-d75de01ab77e"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5200),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5200),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "FC Barcelona"
-                        },
-                        new
-                        {
-                            Id = new Guid("0944b29b-2f65-4f92-a0ba-2a7eb0d94496"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5205),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5205),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "F1"
-                        },
-                        new
-                        {
-                            Id = new Guid("7d7566a3-f8db-4d65-8e71-b6b583e88ef5"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5210),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5210),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "WEC"
-                        },
-                        new
-                        {
-                            Id = new Guid("593300cf-b4f8-4b2c-a890-46ba7b40d6ce"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5216),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5216),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "Politics"
-                        },
-                        new
-                        {
-                            Id = new Guid("c597db65-4a3a-4aaa-ad8d-454b62685cd1"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5221),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5221),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "PiS"
-                        },
-                        new
-                        {
-                            Id = new Guid("81d7d80b-1a0f-4e46-9bf5-0e6a8d9f3e8a"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5231),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            Description = "Test desc",
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5231),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "PO"
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.User", b =>
@@ -1084,38 +518,6 @@ namespace RespectCounter.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("DomainUsers");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Username = "System"
-                        },
-                        new
-                        {
-                            Id = new Guid("21494119-18bc-48c6-8a22-a90f621ef5a7"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Username = "admin"
-                        },
-                        new
-                        {
-                            Id = new Guid("6b6a026f-3dc7-440b-8678-5e256e0d2dbd"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 47, 900, DateTimeKind.Utc).AddTicks(8423),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Username = "user"
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Infrastructure.Identity.CustomIdentityUser", b =>
@@ -1188,52 +590,6 @@ namespace RespectCounter.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0000-000000000001"),
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "6c65b3d4-7a56-4c8e-9ebc-cf367c82acb8",
-                            EmailConfirmed = false,
-                            LockoutEnabled = false,
-                            NormalizedUserName = "SYSTEM_USER",
-                            PhoneNumberConfirmed = false,
-                            TwoFactorEnabled = false,
-                            UserName = "system_user"
-                        },
-                        new
-                        {
-                            Id = new Guid("21494119-18bc-48c6-8a22-a90f621ef5a7"),
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "c5e6bd10-8d2a-476c-8672-e710c84edbb2",
-                            Email = "admin@example.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN@EXAMPLE.COM",
-                            NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAENqp+Yj8p8DEur6zT1h24GuMnbs1qqABzqSLQJ+xzuRgTq2LDPFQsAL9ekvSJgAvkw==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "2c13920c-968d-4288-b0c1-f726796b5f85",
-                            TwoFactorEnabled = false,
-                            UserName = "admin"
-                        },
-                        new
-                        {
-                            Id = new Guid("6b6a026f-3dc7-440b-8678-5e256e0d2dbd"),
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "d9b0ffff-2054-42a4-9915-ee497d39ea7e",
-                            Email = "user@example.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "USER@EXAMPLE.COM",
-                            NormalizedUserName = "USER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEF3bJPkWsUzhJTtff9aJ54apqlgTMC6MqR34y8yHFRVDNFXLPRuTU+INDw5P64Jxrw==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "ba51422f-fda9-47a0-984f-540e106694f4",
-                            TwoFactorEnabled = false,
-                            UserName = "user"
-                        });
                 });
 
             modelBuilder.Entity("TagUser", b =>
@@ -1276,52 +632,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("ActivityId");
 
                     b.ToTable("ActivityReactions", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("f98bf510-aa23-43b2-8229-0b1d01e41552"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5991),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5991),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 1,
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9")
-                        },
-                        new
-                        {
-                            Id = new Guid("72b275a1-ec6e-4413-bd06-76fd1cab935d"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6009),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6009),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = -1,
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9")
-                        },
-                        new
-                        {
-                            Id = new Guid("cc99555f-e29f-437d-97fa-2db6987b1072"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6015),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6015),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 1,
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9")
-                        },
-                        new
-                        {
-                            Id = new Guid("f0286c8a-5a3d-40ab-b5a8-3007b80729ca"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6024),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6024),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            ActivityId = new Guid("a3cdb608-81cd-4595-acc4-0a9211f9d2f9")
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.CommentReaction", b =>
@@ -1334,41 +644,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("CommentId");
 
                     b.ToTable("CommentReactions", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("b92e4209-c9bf-46fe-99e6-5ea0b93be04d"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6212),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6212),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            CommentId = new Guid("3aa68d08-759d-41a0-8687-4ffc3c14149f")
-                        },
-                        new
-                        {
-                            Id = new Guid("e9c08d7e-a915-4a9a-a133-bf6094539c5d"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6227),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6227),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 1,
-                            CommentId = new Guid("5c257f17-8e77-4e1a-a345-f3591ba8b6a3")
-                        },
-                        new
-                        {
-                            Id = new Guid("78ba2ed9-bc69-48b4-b8a9-5f15dc539b57"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6233),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(6233),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            CommentId = new Guid("5c257f17-8e77-4e1a-a345-f3591ba8b6a3")
-                        });
                 });
 
             modelBuilder.Entity("RespectCounter.Domain.Model.PersonReaction", b =>
@@ -1381,96 +656,6 @@ namespace RespectCounter.Infrastructure.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("PersonReactions", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("24cb6c29-8206-4b0f-87c6-1099b62a0423"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5845),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5845),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = -2,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("3800db9b-d64e-4305-a91e-40f95513edd5"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5862),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5862),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 1,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("dacebf1e-a9f2-47b2-a000-9171887638ba"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5868),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5868),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = -1,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("7676fe59-5969-4eff-8a9d-4f5d67c8c62b"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5877),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5877),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 1,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("6f35aefd-e417-4333-988b-048567f64090"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5883),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5883),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("e021cfc5-1666-432a-b113-cb3da5ac4d1a"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5889),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5889),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("35656fa3-9b2e-4fe9-8253-9456f949e673"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5894),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5894),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        },
-                        new
-                        {
-                            Id = new Guid("18dbc04b-404d-48ae-bee4-1f1a2e50e744"),
-                            Created = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5903),
-                            CreatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Deleted = false,
-                            LastUpdated = new DateTime(2026, 8, 2, 11, 0, 48, 170, DateTimeKind.Utc).AddTicks(5903),
-                            LastUpdatedById = new Guid("00000000-0000-0000-0000-000000000001"),
-                            ReactionType = 2,
-                            PersonId = new Guid("912b3f2e-7311-4141-8134-03088c19cddf")
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>

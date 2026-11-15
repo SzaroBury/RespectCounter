@@ -46,7 +46,5 @@ public class RespectDbContext : IdentityDbContext<CustomIdentityUser, IdentityRo
 
         modelBuilder.ApplyConfiguration(new PersonTagConfiguration());
         modelBuilder.ApplyConfiguration(new ActivityTagConfiguration());
-
-        SeedData.Seed(modelBuilder);
     }
 }

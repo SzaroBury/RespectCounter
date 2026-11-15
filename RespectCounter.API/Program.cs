@@ -15,6 +15,7 @@ using RespectCounter.Infrastructure.Identity;
 using RespectCounter.API.Middleware;
 
 using FluentValidation;
+using RespectCounter.Infrastructure.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,16 +35,7 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
 });
 
 builder.Services.AddControllers();
-
-if (builder.Configuration["DB"] == "InMemory")
-{
-    builder.Services.AddDbContext<RespectDbContext>(options => options.UseInMemoryDatabase("RespectCounterDB"));
-    Console.WriteLine("Initialization info: the server is going to use an in-memory database.");
-}
-else
-{
-    builder.Services.AddDbContext<RespectDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-}   
+builder.Services.AddDbContext<RespectDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddIdentity<CustomIdentityUser, IdentityRole<Guid>>().AddEntityFrameworkStores<RespectDbContext>();
 
@@ -52,12 +44,8 @@ builder.Services.AddScoped<IDatabaseInitializer, DatabaseInitializer>(provider =
     var context = provider.GetRequiredService<RespectDbContext>();
     var imageService = provider.GetRequiredService<IImageService>();
     var logger = provider.GetRequiredService<ILogger<DatabaseInitializer>>();
-    var env = provider.GetRequiredService<IWebHostEnvironment>();
-
-    var solutionRoot = Path.GetDirectoryName(env.ContentRootPath) ?? ""; 
-    var seedAssetsPath = Path.Combine(solutionRoot, "RespectCounter.Infrastructure", "SeedData", "images");
-
-    return new DatabaseInitializer(context, logger, imageService, seedAssetsPath);
+    
+    return new DatabaseInitializer(context, logger);
 });
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IReadOnlyRepository, ReadOnlyRepository>();
@@ -68,6 +56,8 @@ builder.Services.AddScoped<ITagRepository, TagRepository>();
 builder.Services.AddScoped<IReactionRepository, ReactionRepository>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IIdentityService, IdentityService>();
+builder.Services.AddScoped<DemoDataSeeder>();
+builder.Services.AddScoped<DemoImageSeeder>();
 builder.Services.AddScoped<IImageService, LocalImageService>(provider =>
 {
     var env = provider.GetRequiredService<IWebHostEnvironment>();
@@ -138,6 +128,18 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    if(builder.Configuration.GetValue<bool>("SeedData:DemoData"))
+    {
+        var solutionRoot = Path.GetDirectoryName(app.Environment.ContentRootPath) ?? ""; 
+        var seedAssetsPath = Path.Combine(solutionRoot, "RespectCounter.Infrastructure", "SeedData", "images");
+        await using var scope = app.Services.CreateAsyncScope();
+        var seeder = scope.ServiceProvider.GetRequiredService<DemoDataSeeder>();
+        var imageSeeder = scope.ServiceProvider.GetRequiredService<DemoImageSeeder>();
+        
+        await seeder.SeedAsync();
+        await imageSeeder.SeedPersonImagesAsync(seedAssetsPath);
+    }
 }
 
 app.UseStaticFiles(); 
@@ -149,5 +151,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-public partial class Program { } // added to make the class accessible in the integration tests project
