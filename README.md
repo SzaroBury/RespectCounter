@@ -1,151 +1,104 @@
-# **RespectCounter (Work in Progress)**
+# RespectCounter
 
-**RespectCounter** is a .NET + React application that allows users to express their opinion on various public figures, their quotes and actions.
+RespectCounter is a work-in-progress web app for browsing public figures and their activities, then sharing comments and reactions.
 
----
+## What it does
 
-## **Features**
-- Users can browse a catalog of public figures, activities, quotes and comments.
-- Users can filter quotes, activities and public figures using tags.
-- Users can sign up and log in using their accounts.
-- Logged-in users can:
-    - Propose new public figures.
-    - Add quotes and activities and link them to existing public figures.
-    - Comment on and react to public figures, activities, and other comments.
-    <!-- - Report activities, quotes and comments of others. -->
-- Admins can:
-    - Verify public figures, quotes and activities added by users.
-    <!-- - Hide comments and activities. -->
+- Browse and search public figures, activities, and quotes.
+- Filter and sort lists, including by tags.
+- Register, sign in, and contribute people, activities, comments, and reactions.
+- Let admins review and moderate submitted people and activities.
 
----
+## Technology
 
-## **Technology Stack**
-- .NET 10
-- ASP.NET Core Web API
-- ASP.NET Core Identity
-- Entity Framework Core
-- MediatR 15.0.0
-- MS SQL Server
-- React 18.2.0
-- React-Bootstrap 2.8.0
+- .NET 10, ASP.NET Core Web API, ASP.NET Core Identity
+- Entity Framework Core and SQL Server
+- MediatR and FluentValidation
+- React 18, Vite, React Router, and React-Bootstrap
+- xUnit v3 with Microsoft.Testing.Platform; Moq for application unit tests
 
----
+## Architecture
 
-## **Running with Docker Compose**
+Project references define the backend dependency direction below. The React app calls the API over HTTP; it is not a .NET project reference.
 
-The project includes a `docker-compose.yml` file for easy multi-container setup (API, frontend with Nginx, and database).
+```mermaid
+graph TD
+    Web["React app"] -->|HTTP /api| API["ASP.NET Core API"]
+    API --> Application
+    API --> Infrastructure
+    Infrastructure --> Application
+    Application --> Domain
+```
 
-### **How to run:**
+## Projects
 
-1. Make sure Docker is running on your machine.
-2. From the project root, run:
-   ```sh
-   docker-compose up --build
-   ```
-   This will build and start all services:
-   - **respectcounter-api**: .NET backend API
-   - **respectcounter-reactapp**: React frontend (built with Vite, served by Nginx)
-   - **respectcounter-db**: SQL Server database
+| Project | Responsibility |
+| --- | --- |
+| [RespectCounter.API](./RespectCounter.API/README.md) | HTTP endpoints, authentication setup, and application startup |
+| [RespectCounter.Application](./RespectCounter.Application/README.md) | Use cases, validation, DTOs, and persistence contracts |
+| [RespectCounter.Domain](./RespectCounter.Domain/README.md) | Domain entities, statuses, and behavior |
+| [RespectCounter.Infrastructure](./RespectCounter.Infrastructure/README.md) | EF Core persistence, identity services, and seed data |
+| [RespectCounter.ReactApp](./RespectCounter.ReactApp/README.md) | Browser UI and API client |
+| `tests/RespectCounter.Application.UnitTests` | Application handlers, validators, and shared helper tests |
+| `tests/RespectCounter.Domain.UnitTests` | Domain behavior tests |
+| `tests/RespectCounter.IntegrationTests` | API and persistence integration tests using SQL Server Testcontainers |
 
-   The React frontend is served by Nginx, which also proxies API requests to the backend.
+## Run locally
 
-3. Access the app in your browser at [http://localhost:8080](http://localhost:8080)
-4. To stop and remove containers:
-   ```sh
-   docker-compose down
+Prerequisites: .NET 10 SDK, Node.js 22 or newer, and Docker (for the SQL Server container and integration tests).
+
+1. Start the local database from the repository root and wait for SQL Server to become ready:
+
+   ```powershell
+   docker compose up -d db
    ```
 
-### **How to run only backend:**
-1. Make sure Docker is running on your machine.
-2. From the project root, run:
-   ```sh
-   docker-compose up api --build
-   ```
-   Or in the detached mode:
-   ```sh
-   docker-compose up -d api --build
-   ```
-3. The API will listen on: http://localhost:8080
-4. It can be tested thanks to Swagger UI: http://localhost:8080/swagger
-4. To stop and remove containers:
-   ```sh
-   docker-compose down
-   ```
----
+2. Start the API using the included HTTP launch profile:
 
-## **Installation**
-
-Follow these steps to set up the project locally:
-1. **Requirements**
-    Ensure you have the following installed:
-    - [**.NET 10 SDK**](https://dotnet.microsoft.com/download/dotnet/8.0)  
-    - [**Node.js (v23.0.0)**](https://nodejs.org/)
-
-2. **Clone the repository:**
-   ```sh
-   git clone https://github.com/SzaroBury/RespectCounter.git
-   ```
-   
-3. **Start the API (manual):**
-   ```sh
-   dotnet run --project ./RespectCounter.API/
+   ```powershell
+   dotnet run --project .\RespectCounter.API --launch-profile http
    ```
 
-4. **Start the React app (manual):**
-   ```sh
-   cd ./RespectCounter.ReactApp/
-   npm install
+   The development profile listens on `http://localhost:5292`. Swagger UI is at `http://localhost:5292/swagger`. The API applies EF Core migrations at startup. Development database and JWT settings are supplied by configuration; override them for your environment rather than reusing development values elsewhere.
+
+3. In a separate terminal, install frontend dependencies and start Vite:
+
+   ```powershell
+   cd .\RespectCounter.ReactApp
+   npm ci
+   $env:VITE_API_URL = "http://localhost:5292"
    npm run dev
    ```
-   Access the app at http://localhost:3000
 
----
+   Open `http://localhost:3000`. For bash, set the API URL with `VITE_API_URL=http://localhost:5292 npm run dev`.
 
-## Main entities:
-- Person
-- Activity
-- Comment
-- Tag
-- User
-- BaseReaction
-- ActivityReaction
-- CommentReaction
-- PersonReaction
-- ActivityTag
-- PersonTag
+The frontend's Vite proxy defaults to port 8080, so set `VITE_API_URL` when using the API's default `http` launch profile on port 5292.
 
-![Entity Relationship Diagram](RespectCounterERD.png)
+## Tests
 
----
+Run the unit test projects independently:
 
-## To-Do List
-Backend:
-- Fix Iqueryable, sorting and pagination in app layer. to move to infra. implement strategy pattern
-- FluentValidations with Pipeline Behaviour
-- Add support for user avatars and images for public figures and activities
-- Unit Tests
-- Integration Tests
-- Make sure that SOLID principles are used
-- Add an endpoint for requesting comment replies
-- Implement data hiding functionality
-- Introduce a reporting system for activities and comments
-- Implement a system that will give users an ability to propose changes in descriptions of persons and activities.
-- Introduce ZLinq
-- Add custom exceptions
-- Remove UOW and Generic repos, because of too many additional abstractions that do not add any value
-- Upgrade to .NET 10
+```powershell
+dotnet test --project .\tests\RespectCounter.Domain.UnitTests
+dotnet test --project .\tests\RespectCounter.Application.UnitTests
+```
 
-Frontend:
-- Add error popups
-- Create a moderation page for verifying public figures and activities
-- Improve the home page design
-- Redux Toolkit, Zustand or Recoil instead of plain useState
-- async with React Query (TanStack Query)
-- unit tests (Jest and React Testing Library)
-- materialUI or AntDesign
-- make sure the app is responsive
+Integration tests start SQL Server with Testcontainers and therefore require Docker:
 
-DevOps:
-- GitHub Actions (or Azure Pipelines) for automatic build and testing
-- Deployment on Azure App Service or AWS Elastic Beanstalk
-- Serilog
+```powershell
+dotnet test --project .\tests\RespectCounter.IntegrationTests
+```
+
+The frontend package currently defines `dev`, `build`, and `preview` scripts, but no `test` script.
+
+## Technical decisions
+
+- **MediatR use cases with a validation pipeline:** controllers dispatch application requests, keeping validation close to each use case. This adds a mediator and handler layer to follow.
+- **EF Core migrations run at API startup:** convenient for local/demo setup, but the API needs a reachable database during startup.
+- **Repository and unit-of-work contracts live in Application:** Infrastructure implements them, allowing use cases to depend on abstractions at the cost of additional types.
+
+## Deployment and current limitations
+
+`docker-compose.yml` describes SQL Server, API, and Nginx-served frontend services. The API project targets .NET 10, but its Dockerfile currently uses .NET 8 images; align those versions before relying on `docker compose up --build`. Compose and development settings contain local demo credentials and must not be used as production secrets.
+
+The API still has unimplemented user-proposed update endpoints for people and activities. The frontend has an `App.test.js` file but no configured npm test command. There is no tracked CI workflow.

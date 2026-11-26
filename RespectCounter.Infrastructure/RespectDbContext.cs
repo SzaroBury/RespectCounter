@@ -9,9 +9,6 @@ namespace RespectCounter.Infrastructure;
 
 public class RespectDbContext : IdentityDbContext<CustomIdentityUser, IdentityRole<Guid>, Guid>
 {
-    //To add migration:         dotnet-ef migrations add <migration name> -p RespectCounter.Infrastructure -s RespectCounter.API -c RespectDbContext
-    //To apply migration:       dotnet-ef update database
-
     public DbSet<Activity> Activities { get; set; }
     public DbSet<Comment> Comment { get; set; }
     public DbSet<Person> Persons { get; set; }

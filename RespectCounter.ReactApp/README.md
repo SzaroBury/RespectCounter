@@ -1,33 +1,33 @@
-# PublicFigures
+# RespectCounter React app
 
-It is a simple app that gives users the ability to share their opinion about figures added to the system.
+The browser UI for browsing public figures and their activities, and interacting with the API.
 
-## Available Scripts
+## What belongs here
 
-In the project directory, you can run:
+React pages, reusable components, UI state/providers, API client functions, and frontend assets belong here. Business rules and database access belong in the backend.
 
-### `npm run dev`
+## Dependencies
 
-Runs the app in development mode.  
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The app communicates with the API over HTTP using `/api` routes. In development, Vite proxies `/api` to `VITE_API_URL` (defaults to `http://localhost:8080`); the Compose Nginx config also proxies `/api` to the API service.
 
-The page will reload when you make changes.  
-You may also see lint errors in the console.
+## Structure and conventions
 
-### `npm run build`
+- `src/Pages/` contains route-level pages, grouped by feature.
+- `src/components/` contains shared UI components.
+- `src/services/` contains feature-specific API calls.
+- `src/utils/providers/` and `src/utils/interceptors/` contain shared auth, notification, and Axios behavior.
 
-Builds the app for production to the `dist` folder.  
-It correctly bundles React in production mode and optimizes the build for the best performance.
+For example, `src/services/personService.js` exports person API calls using the shared Axios client from the refresh interceptor. Keep endpoint calls in the corresponding service instead of embedding them in reusable UI components.
 
-The build is minified and the filenames include hashes.  
-Your app is ready to be deployed!
+## How to extend
 
-### `npm run preview`
+1. Add a page or component under the relevant feature folder.
+2. Add API calls to the matching module in `src/services/`.
+3. Register or connect the page through the existing page-rendering and routing setup.
+4. Run `npm run build` to check the production bundle.
 
-Locally preview the production build from the `dist` folder.  
-Useful for testing before deploying.
+## Scripts and tests
 
-### `npm run test`
+Available scripts are `npm run dev`, `npm run build`, and `npm run preview`. `src/App.test.js` exists, but `package.json` does not currently define a test script.
 
-Launches the test runner (if you have configured one, e.g. Vitest or Jest).  
-Check your testing setup for details.
+See the [root README](../README.md) for full-stack setup and the API URL configuration.
