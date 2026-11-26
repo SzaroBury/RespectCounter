@@ -38,7 +38,7 @@ public static class ValidationExtensions
                 dateString,
                 "yyyy-MM-dd",
                 CultureInfo.InvariantCulture,
-                DateTimeStyles.AdjustToUniversal,
+                DateTimeStyles.None,
                 out DateOnly parsedDate);
         })
         .WithMessage("Invalid date format for field '{PropertyName}'. Expected format: yyyy-MM-dd");

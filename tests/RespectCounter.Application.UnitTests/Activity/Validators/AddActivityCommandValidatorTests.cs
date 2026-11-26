@@ -49,7 +49,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldNotHaveAnyValidationErrors();
@@ -75,7 +77,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.PersonId)
@@ -99,7 +103,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.PersonId)
@@ -128,7 +134,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.PersonId)
@@ -152,7 +160,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.UserId)
@@ -176,7 +186,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.UserId)
@@ -206,7 +218,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.UserId)
@@ -236,7 +250,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.UserId)
@@ -260,7 +276,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldNotHaveValidationErrorFor(x => x.OccurredAt);
@@ -283,7 +301,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldNotHaveValidationErrorFor(x => x.OccurredAt);
@@ -306,7 +326,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.OccurredAt)
@@ -330,7 +352,9 @@ public class AddActivityCommandValidatorTests
         );
 
         // ACT
-        var result = await _validator.TestValidateAsync(command);
+        var result = await _validator.TestValidateAsync(
+            command,
+            cancellationToken: TestContext.Current.CancellationToken);
 
         // ASSERT
         result.ShouldHaveValidationErrorFor(x => x.Type)

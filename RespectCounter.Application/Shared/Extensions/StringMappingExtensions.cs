@@ -72,7 +72,7 @@ public static class StringMappingExtensions
 
     public static DateTime ToDateTime(this string dateTimeString)
     {
-        if (DateTime.TryParse(dateTimeString, out var dateTime))
+        if (!DateTime.TryParse(dateTimeString, out var dateTime))
         {
             throw new FormatException("Invalid DateTime format");
         }

@@ -22,7 +22,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, AuthToken
 
     public async Task<AuthTokensDTO> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
-        var identity = await _identityService.CreateAsync(request.Username, request.Email, request.Password);
+        var identity = await _identityService.CreateAsync(request.Username, request.Password, request.Email);
 
         var tokens = await _identityService.GenerateAndSetAuthTokensAsync(identity, cancellationToken);
 

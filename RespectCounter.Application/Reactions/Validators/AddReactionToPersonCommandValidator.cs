@@ -13,7 +13,7 @@ public class AddReactionToPersonCommandValidator : AbstractValidator<AddReaction
         RuleFor(x => x.PersonId)
             .NotEmpty().WithMessage("PersonId is required.")
             .MustBeAValidGuid()
-            .MustBeAnExistingEntityAsync<AddReactionToPersonCommand, Domain.Model.Activity>(repo);
+            .MustBeAnExistingEntityAsync<AddReactionToPersonCommand, Domain.Model.Person>(repo);
 
         RuleFor(x => x.ReactionType)
             .NotEmpty().WithMessage("ReactionType is required")

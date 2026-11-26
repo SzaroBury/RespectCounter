@@ -1,0 +1,101 @@
+using Moq;
+using RespectCounter.Application.Person.Commands;
+using RespectCounter.Application.Shared.Contracts;
+using RespectCounter.Domain.Enums;
+using RespectCounter.Domain.Model;
+using DomainPerson = RespectCounter.Domain.Model.Person;
+
+namespace RespectCounter.Application.UnitTests.Person.Commands;
+
+public class HidePersonCommandTests
+{
+    private readonly Mock<IReadOnlyRepository> _repository = new();
+    private readonly Mock<IUnitOfWork> _unitOfWork = new();
+    private readonly Mock<IIdentityService> _identityService = new();
+    private readonly HidePersonCommandHandler _handler;
+    private readonly User _user = new(DateTime.UtcNow) { Username = "test-user" };
+    private readonly DomainPerson _person;
+
+    public HidePersonCommandTests()
+    {
+        _person = new DomainPerson(_user, DateTime.UtcNow)
+        {
+            FirstName = "Ada",
+            LastName = "Lovelace"
+        };
+        _repository
+            .Setup(x => x.FindByIdAsync<User>(_user.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(_user);
+        _repository
+            .Setup(x => x.FindByIdAsync<DomainPerson>(_person.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(_person);
+        _unitOfWork
+            .Setup(x => x.CommitAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1);
+
+        _handler = new HidePersonCommandHandler(
+            _repository.Object,
+            _unitOfWork.Object,
+            _identityService.Object);
+    }
+
+    [Fact]
+    public async Task Handle_WhenPersonAndUserExist_ShouldReturnPersonDTO()
+    {
+        var result = await _handler.Handle(
+            new HidePersonCommand(_person.Id.ToString(), _user.Id.ToString()),
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(_person.Id.ToString(), result.Id);
+        Assert.Equal(PersonStatus.Hidden.ToString(), result.Status);
+        Assert.Equal(PersonStatus.Hidden, _person.Status);
+        _unitOfWork.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_WhenPersonDoesNotExist_ShouldThrowInvalidOperationException()
+    {
+        _repository
+            .Setup(x => x.FindByIdAsync<DomainPerson>(Guid.Empty, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((DomainPerson?)null);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            _handler.Handle(
+                new HidePersonCommand(Guid.Empty.ToString(), _user.Id.ToString()),
+                TestContext.Current.CancellationToken));
+
+        _unitOfWork.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_WhenUserDoesNotExist_ShouldThrowInvalidOperationException()
+    {
+        _repository
+            .Setup(x => x.FindByIdAsync<User>(Guid.Empty, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((User?)null);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            _handler.Handle(
+                new HidePersonCommand(_person.Id.ToString(), Guid.Empty.ToString()),
+                TestContext.Current.CancellationToken));
+
+        _repository.Verify(
+            x => x.FindByIdAsync<DomainPerson>(It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_WhenCommandFails_ShouldNotCommitChanges()
+    {
+        _repository
+            .Setup(x => x.FindByIdAsync<DomainPerson>(Guid.Empty, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((DomainPerson?)null);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            _handler.Handle(
+                new HidePersonCommand(Guid.Empty.ToString(), _user.Id.ToString()),
+                TestContext.Current.CancellationToken));
+
+        _unitOfWork.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+}

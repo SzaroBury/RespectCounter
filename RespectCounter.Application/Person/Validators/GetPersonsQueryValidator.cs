@@ -11,9 +11,8 @@ public class GetPersonsQueryValidator : AbstractValidator<GetPersonsQuery>
     public GetPersonsQueryValidator(IReadOnlyRepository repo, IIdentityService identityService)
     {
         RuleFor(x => x.Order)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.Order))
-            .MustBeAValidEnum<GetPersonsQuery, PersonSortBy>();
+            .MustBeAValidEnum<GetPersonsQuery, PersonSortBy>()
+            .When(x => !string.IsNullOrWhiteSpace(x.Order));
 
         RuleFor(x => x.Page)
             .GreaterThanOrEqualTo(1).WithMessage("Page must be a positive number.");
@@ -22,9 +21,8 @@ public class GetPersonsQueryValidator : AbstractValidator<GetPersonsQuery>
             .GreaterThanOrEqualTo(1).WithMessage("PageSize must be a positive number");
 
         RuleFor(x => x.UserId)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.UserId))
             .MustBeAValidGuid()
-            .MustBeAnExistingUserAsync(repo, identityService);
+            .MustBeAnExistingUserAsync(repo, identityService)
+            .When(x => !string.IsNullOrWhiteSpace(x.UserId));
     }
 }

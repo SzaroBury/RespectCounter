@@ -13,7 +13,7 @@ public class AddReactionToCommentCommandValidator : AbstractValidator<AddReactio
         RuleFor(x => x.CommentId)
             .NotEmpty().WithMessage("CommentId is required")
             .MustBeAValidGuid()
-            .MustBeAnExistingEntityAsync<AddReactionToCommentCommand, Domain.Model.Activity>(repo);
+            .MustBeAnExistingEntityAsync<AddReactionToCommentCommand, Domain.Model.Comment>(repo);
 
         RuleFor(x => x.ReactionType)
             .NotEmpty().WithMessage("ReactionType is required")

@@ -56,8 +56,12 @@ public class UpdatePersonCommandHandler : IRequestHandler<UpdatePersonCommand, P
         person.Profession = request.Profession;
         person.Description = request.Description;
         person.Nationality = request.Nationality;
-        person.Birthday = request.Birthday?.ToDateOnly();
-        person.DeathDate = request.DeathDate?.ToDateOnly();
+        person.Birthday = string.IsNullOrWhiteSpace(request.Birthday)
+            ? null
+            : request.Birthday.ToDateOnly();
+        person.DeathDate = string.IsNullOrWhiteSpace(request.DeathDate)
+            ? null
+            : request.DeathDate.ToDateOnly();
         person.Updated(user, now);
 
 

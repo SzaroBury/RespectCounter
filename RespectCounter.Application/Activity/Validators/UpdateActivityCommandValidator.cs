@@ -26,9 +26,8 @@ public class UpdateActivityCommandValidator : AbstractValidator<UpdateActivityCo
             .MustBeAnExistingUserAsync(repository, identityService);
 
         RuleFor(x => x.OccurredAt)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.OccurredAt))
-            .MustBeAValidDate();
+            .MustBeAValidDate()
+            .When(x => !string.IsNullOrWhiteSpace(x.OccurredAt));
 
         RuleFor(x => x.Type)
             .NotEmpty().WithMessage("Type is required.")

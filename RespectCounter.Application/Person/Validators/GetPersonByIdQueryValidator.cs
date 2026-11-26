@@ -15,9 +15,8 @@ public class GetPersonByIdQueryValidator : AbstractValidator<GetPersonByIdQuery>
             .MustBeAnExistingEntityAsync<GetPersonByIdQuery, Domain.Model.Person>(repo);
 
         RuleFor(x => x.UserId)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.UserId))
             .MustBeAValidGuid()
-            .MustBeAnExistingUserAsync(repo, identityService);
+            .MustBeAnExistingUserAsync(repo, identityService)
+            .When(x => !string.IsNullOrWhiteSpace(x.UserId));
     }
 }

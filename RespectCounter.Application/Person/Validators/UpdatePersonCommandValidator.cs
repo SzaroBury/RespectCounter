@@ -1,3 +1,4 @@
+using System.Globalization;
 using FluentValidation;
 using RespectCounter.Application.Person.Commands;
 using RespectCounter.Application.Shared.Contracts;
@@ -40,15 +41,19 @@ public class UpdatePersonCommandValidator : AbstractValidator<UpdatePersonComman
             .NotEmpty().WithMessage("At least one tag is required.");
 
         RuleFor(x => x.Birthday)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.UserId))
-            .MustBeAValidDateOnly();
+            .MustBeAValidDateOnly()
+            .When(x => !string.IsNullOrWhiteSpace(x.Birthday));
 
         RuleFor(x => x.DeathDate)
-            .Must(x => true)
-            .When(x => !string.IsNullOrWhiteSpace(x.UserId))
-            .MustBeAValidGuid()
-            .Must((command, deathDate) => DateAfterBirthday(command.Birthday, deathDate)).WithMessage("The Death Date cannot be before the Birthday.");
+            .MustBeAValidDateOnly()
+            .When(x => !string.IsNullOrWhiteSpace(x.DeathDate));
+
+        RuleFor(x => x.DeathDate)
+            .Must((command, deathDate) => DateAfterBirthday(command.Birthday, deathDate))
+            .When(x =>
+                !string.IsNullOrWhiteSpace(x.Birthday) &&
+                !string.IsNullOrWhiteSpace(x.DeathDate))
+            .WithMessage("The Death Date cannot be before the Birthday.");
 
         RuleFor(x => x.UserId)
             .MustBeAValidGuid()
@@ -57,15 +62,22 @@ public class UpdatePersonCommandValidator : AbstractValidator<UpdatePersonComman
 
     private bool DateAfterBirthday(string? birthday, string? deathDate)
     {
-        if (string.IsNullOrWhiteSpace(birthday) || string.IsNullOrWhiteSpace(deathDate))
+        if (!DateOnly.TryParseExact(
+                birthday,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var birthdayDate) ||
+            !DateOnly.TryParseExact(
+                deathDate,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var deathDateValue))
         {
             return false;
         }
 
-        if (birthday.ToDateOnly() is DateOnly bd && deathDate.ToDateOnly() is DateOnly dd)
-        {
-            return dd.CompareTo(bd) >= 0;
-        }
-        return false;
+        return deathDateValue >= birthdayDate;
     }
 }

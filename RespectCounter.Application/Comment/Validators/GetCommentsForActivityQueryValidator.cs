@@ -26,12 +26,12 @@ public class GetCommentsForActivityQueryValidator : AbstractValidator<GetComment
             .LessThanOrEqualTo(5).WithMessage("The maximum nesting level for comments is 5.");
 
         RuleFor(x => x.Order)
-            .Must(x=> true)
-            .When(x => !string.IsNullOrWhiteSpace(x.Order))
-            .MustBeAValidEnum<GetCommentsForActivityQuery, CommentSortBy>();
+            .MustBeAValidEnum<GetCommentsForActivityQuery, CommentSortBy>()
+            .When(x => !string.IsNullOrWhiteSpace(x.Order));
 
         RuleFor(x => x.UserId)
             .MustBeAValidGuid()
-            .MustBeAnExistingUserAsync(repo, identityService);
+            .MustBeAnExistingUserAsync(repo, identityService)
+            .When(x => !string.IsNullOrWhiteSpace(x.UserId));
     }
 }
