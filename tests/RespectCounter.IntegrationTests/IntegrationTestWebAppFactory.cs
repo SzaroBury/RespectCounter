@@ -10,7 +10,6 @@ using Testcontainers.MsSql;
 
 using RespectCounter.Infrastructure;
 
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
 
 namespace RespectCounter.IntegrationTests;
 
@@ -27,6 +26,7 @@ public class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsy
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.UseEnvironment("Testing");
         builder.ConfigureServices(services =>
         {
             var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<RespectDbContext>));
@@ -42,9 +42,11 @@ public class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsy
         });
     }
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         await _dbContainer.StartAsync();
+
+        using var startupClient = CreateClient();
 
         _dbConnection = new SqlConnection(ConnectionString);
         await _dbConnection.OpenAsync();
@@ -53,13 +55,13 @@ public class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsy
         {
            DbAdapter = DbAdapter.SqlServer,
            SchemasToInclude = ["dbo"],
-           TablesToIgnore = ["__EFMigrationsHistory", "AspNetRoles", "AspNetRoleClaims", "AspNetUsers", "AspNetUserClaims", "AspNetUserLogins", "AspNetUserRoles", "AspNetUserTokens"]
+           TablesToIgnore = ["__EFMigrationsHistory"]
         });
     }
 
-    public async Task ResetDatabaseAsync() => await _respawner.ResetAsync(_dbConnection);
+    public async ValueTask ResetDatabaseAsync() => await _respawner.ResetAsync(_dbConnection);
 
-    public new async Task DisposeAsync()
+    public new async ValueTask DisposeAsync()
     {
         await _dbConnection.DisposeAsync();
         await _dbContainer.DisposeAsync();
