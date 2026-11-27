@@ -15,6 +15,7 @@ RespectCounter is a work-in-progress web app for browsing public figures and the
 - Entity Framework Core and SQL Server
 - MediatR and FluentValidation
 - React 18, Vite, React Router, and React-Bootstrap
+- Docker Compose, SQL Server 2022, and Nginx
 - xUnit v3 with Microsoft.Testing.Platform; Moq for application unit tests
 
 ## Architecture
@@ -42,6 +43,27 @@ graph TD
 | `tests/RespectCounter.Application.UnitTests` | Application handlers, validators, and shared helper tests |
 | `tests/RespectCounter.Domain.UnitTests` | Domain behavior tests |
 | `tests/RespectCounter.IntegrationTests` | API and persistence integration tests using SQL Server Testcontainers |
+
+## Run with Docker Compose
+
+Prerequisite: Docker Desktop (or Docker Engine with the Compose plugin).
+
+From the repository root, build and start SQL Server, the API, and the frontend:
+
+```powershell
+docker compose up --build -d
+```
+
+Open the frontend at [http://localhost:3000](http://localhost:3000). The API Swagger UI is at [http://localhost:8080/swagger](http://localhost:8080/swagger). Compose starts the API in Development, applies database migrations, and enables demo data seeding.
+
+To follow service logs or stop the containers:
+
+```powershell
+docker compose logs -f
+docker compose down
+```
+
+SQL Server data is stored in the `mssql_data` volume and remains after `docker compose down`. To remove the database volume as well, run `docker compose down -v`; this permanently deletes its data. Compose uses demo credentials from the checked-in configuration, so do not reuse them outside local development.
 
 ## Run locally
 
@@ -99,6 +121,6 @@ The frontend package currently defines `dev`, `build`, and `preview` scripts, bu
 
 ## Deployment and current limitations
 
-`docker-compose.yml` describes SQL Server, API, and Nginx-served frontend services. The API project targets .NET 10, but its Dockerfile currently uses .NET 8 images; align those versions before relying on `docker compose up --build`. Compose and development settings contain local demo credentials and must not be used as production secrets.
+`docker-compose.yml` describes SQL Server, API, and Nginx-served frontend services. The API Dockerfile uses .NET 10 images, and the frontend build uses Node.js 22.16. Compose and development settings contain local demo credentials and must not be used as production secrets.
 
 The API still has unimplemented user-proposed update endpoints for people and activities. The frontend has an `App.test.js` file but no configured npm test command. There is no tracked CI workflow.

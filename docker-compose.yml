@@ -16,7 +16,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__Default=Server=db;Database=RespectDb;User=sa;Password=SomeStrong!Passw0rd;TrustServerCertificate=True
-      - SeedData__DemoData="true"
+      - SeedData__DemoData=true
     ports:
       - "8080:8080"
     depends_on:

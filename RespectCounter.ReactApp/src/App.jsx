@@ -1,7 +1,7 @@
 import './App.css'
 import { BrowserRouter as Router} from 'react-router-dom';
 import Header from './components/Header/Header';
-import PageRenderer from './utils/pageRenderer/PageRenderer';
+import PageRenderer from './utils/PageRenderer/PageRenderer';
 import Footer from './components/Footer/Footer';
 import { useNotification } from './utils/providers/NotificationProvider/NotificationProvider';
 import { setupRefreshInterceptor } from "./utils/interceptors/refreshInterceptor";
